@@ -1,0 +1,434 @@
+{
+  "schema": "smt-solver-table/1",
+  "date_utc": "2026-12-16",
+  "environment": {
+    "host": "Linux x86_64, 4 cores, gVisor",
+    "solvers": {
+      "z3": "5.5.0 (pip z3-solver)",
+      "bitwuzla": "pip bitwuzla"
+    }
+  },
+  "note": "Merged from per-family batches; where a model was attempted more than once the decided row is kept. bitwuzla solved the bulk; z3 was used where bitwuzla's parser rejects unary 'and' (mont_mul_16_pair2_even/odd) and for the three undecided rows.",
+  "rows": [
+    {
+      "model": "avx512_add_op.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_rest.json"
+    },
+    {
+      "model": "avx512_fused_butterfly_pair0.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_fused.json"
+    },
+    {
+      "model": "avx512_fused_butterfly_pair1.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_fused.json"
+    },
+    {
+      "model": "avx512_fused_butterfly_pair2.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_fused.json"
+    },
+    {
+      "model": "avx512_fused_butterfly_pair3.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_fused.json"
+    },
+    {
+      "model": "avx512_fused_butterfly_pair4.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_fused.json"
+    },
+    {
+      "model": "avx512_fused_butterfly_pair5.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_fused.json"
+    },
+    {
+      "model": "avx512_fused_butterfly_pair6.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_fused.json"
+    },
+    {
+      "model": "avx512_fused_butterfly_pair7.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_fused.json"
+    },
+    {
+      "model": "avx512_sub_op.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_rest.json"
+    },
+    {
+      "model": "mont_mul_16_pair0.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mul.json"
+    },
+    {
+      "model": "mont_mul_16_pair1.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mul.json"
+    },
+    {
+      "model": "mont_mul_16_pair2.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mul.json"
+    },
+    {
+      "model": "mont_mul_16_pair2_even.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 106.906,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "z3",
+      "_batch": "batch_split_z3.json"
+    },
+    {
+      "model": "mont_mul_16_pair2_odd.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 66.435,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "z3",
+      "_batch": "batch_split_z3.json"
+    },
+    {
+      "model": "mont_mul_16_pair3.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mul.json"
+    },
+    {
+      "model": "mont_mul_16_pair4.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mul.json"
+    },
+    {
+      "model": "mont_mul_16_pair5.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mul.json"
+    },
+    {
+      "model": "mont_mul_16_pair6.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mul.json"
+    },
+    {
+      "model": "mont_mul_16_pair7.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mul.json"
+    },
+    {
+      "model": "mont_mul_16_subtraction_form.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_rest.json"
+    },
+    {
+      "model": "mutation_add_cmpgt.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_add_vcgt.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_fused_blend_swapped.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_no_underflow_32lane.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_redc_m_zero.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_redc_no_cond_sub.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_redc_wrong_neg_inv.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_redc_wrong_p.smt2",
+      "expected": "sat",
+      "answer": "TIMEOUT",
+      "seconds": 125.029,
+      "verdict": "NOT DECIDED",
+      "detail": "timeout",
+      "_solver": "z3",
+      "_batch": "batch_hard.json"
+    },
+    {
+      "model": "mutation_redc_wrong_p_equiv.smt2",
+      "expected": "sat",
+      "answer": "TIMEOUT",
+      "seconds": 120.025,
+      "verdict": "NOT DECIDED",
+      "detail": "timeout",
+      "_solver": "z3",
+      "_batch": "batch_hard3.json"
+    },
+    {
+      "model": "mutation_redc_wrong_p_final.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_redc_wrong_p_lemma1.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_redc_wrong_p_lemma2.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_sub_blend_swapped.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_sub_bsl_swapped.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_wrong_mu.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_wrong_mu_32lane.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_wrong_p.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "mutation_wrong_p_32lane.smt2",
+      "expected": "sat",
+      "answer": "sat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_mutations.json"
+    },
+    {
+      "model": "neon_add_op.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_rest.json"
+    },
+    {
+      "model": "neon_mont_mul_vec.smt2",
+      "expected": "unsat",
+      "answer": "TIMEOUT",
+      "seconds": 125.018,
+      "verdict": "NOT DECIDED",
+      "detail": "timeout",
+      "_solver": "z3",
+      "_batch": "batch_hard.json"
+    },
+    {
+      "model": "neon_sub_op.smt2",
+      "expected": "unsat",
+      "answer": "unsat",
+      "seconds": 0.0,
+      "verdict": "OK",
+      "detail": "",
+      "_solver": "bitwuzla",
+      "_batch": "batch_rest.json"
+    }
+  ]
+}

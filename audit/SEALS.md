@@ -8,6 +8,7 @@ Every file here is a `sha256sum` manifest. Run any of them from the repository r
 | `SHA256SUMS_2026-11-07_NEON_LEMMAS` | the supplementary NEON lemma rerun, its runner and log | 3 | verifies |
 | `SHA256SUMS_2026-10-23_NEON_KERNEL` | the NEON kernel evidence, unchanged since that date | 20 | verifies |
 | `SHA256SUMS_2026-10-22_AVX512_KERNEL` | the AVX-512 evidence as sealed on that date | 32 | verifies |
+| `SHA256SUMS_2026-12-16_SMT_GENERATION` | the generation-provenance record added 2026-12-16 (additive; covers only the new files) | 5 | verifies |
 
 ## The one edit to a sealed entry, disclosed
 

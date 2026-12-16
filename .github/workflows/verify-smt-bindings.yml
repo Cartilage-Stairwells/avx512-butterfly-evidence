@@ -18,3 +18,17 @@ jobs:
         run: |
           set -e
           python3 audit/verify_smt_bindings.py
+
+      # Generation provenance (2026-12-16 record). Constant derivation needs the
+      # proving-system source, which is private and not part of this checkout.
+      # When it is absent the line is printed as NOT RUN rather than as a pass:
+      # an absent comparison is not a successful comparison.
+      - name: Generation provenance — models regenerate from the bound generators
+        run: |
+          set -e
+          if [ -f ../avx512-butterfly/src/field/babybear/constants.rs ]; then
+            python3 audit/verify_smt_generation.py --source-root ../avx512-butterfly
+          else
+            echo "NOT RUN: constant derivation needs the proving-system source (private)."
+            python3 audit/verify_smt_generation.py --models-only
+          fi
