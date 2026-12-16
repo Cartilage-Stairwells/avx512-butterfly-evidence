@@ -1,4 +1,12 @@
-# Additive reduced-mode correction seal; prior 2026-12-16 generation seal is unchanged.
+# Additive re-issue of the 2026-12-16 generation-provenance seal.
+# The original SHA256SUMS_2026-12-16_SMT_GENERATION remains preserved as historical.
+# All original entries are retained; only the verifier digest is updated, and the
+# regression test and reduced-mode erratum are added.
+55f9b5c6a10a7fcdf581fc7b3eeab6d1204e4fa8da90c8cfcec3d5bd7f6aa144  audit/SMT_GENERATION_PROVENANCE_v2.md
+2a8eed6bcf9d782ec367cdc7e9c9cee84f5368cf28a7ab62815257df5639a20a  audit/SMT_GENERATION_MANIFEST.json
 878d50b2593496bd519135b404bb73ddf2c53da0edb9673c15d19374bf2302bd  audit/verify_smt_generation.py
+f592f099e1c9ed2f9c7e10a855cd92e9b2ea66044751de71313301a80e9524f5  audit/run_smt_table.py
+b992f4ad6be0a9e5c09d96594f9c68966969113ed816b9c8d48e46832296021e  audit/SMT_TABLE_2026-12-16.json
+dbdbce050d04b9d4211d155e7546b3be56e1eadc9e2d6e94f646dd0f3afc9a05  audit/SMT_TABLE_2026-12-16_v2.json
 7486ccd46b7f238dce01bb42f6af9fc0acedc93ec8b9856b61270f812decb56d  audit/tests/test_verify_smt_generation_modes.py
-0dc1931a3adb98d958e223a99f161edb263840435e5940d022e1275830b6eceb  audit/SMT_GENERATION_PROVENANCE_v2_REDUCED_MODE_ERRATUM.md
+8caf25e9377db8c004d50feeb18eee3f3c7b84f07eb3b762de0be2a5efc61bfa  audit/SMT_GENERATION_PROVENANCE_v2_REDUCED_MODE_ERRATUM.md
