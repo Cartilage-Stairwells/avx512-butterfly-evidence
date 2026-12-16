@@ -1,9 +1,10 @@
-# Seals the generation-provenance record added 2026-12-16.
+# Seals the generation-provenance record added 2026-12-16, plus the v2 table correction.
 # Additive: nothing in SHA256SUMS_2026-11-07_SMT_PROVENANCE is altered; this covers only the
 # files this record adds. Paths are relative to the repository root.
 
-9522431596dfde07315e1545fab5456efa1a7ef6d3622a9f33579eff2705239c  audit/SMT_GENERATION_PROVENANCE_v2.md
+57c2564f72ba1d551e3650e5100b4b33f92cf1e9b6216d09b6b7ec8790792a6a  audit/SMT_GENERATION_PROVENANCE_v2.md
 2a8eed6bcf9d782ec367cdc7e9c9cee84f5368cf28a7ab62815257df5639a20a  audit/SMT_GENERATION_MANIFEST.json
 52486fcdfdce7db3c0489fe02edd47cbc0a340682f05f26dc5718f613a947a95  audit/verify_smt_generation.py
 f592f099e1c9ed2f9c7e10a855cd92e9b2ea66044751de71313301a80e9524f5  audit/run_smt_table.py
 b992f4ad6be0a9e5c09d96594f9c68966969113ed816b9c8d48e46832296021e  audit/SMT_TABLE_2026-12-16.json
+dbdbce050d04b9d4211d155e7546b3be56e1eadc9e2d6e94f646dd0f3afc9a05  audit/SMT_TABLE_2026-12-16_v2.json

@@ -182,3 +182,38 @@ because each one, left alone, would have produced a false report.
 | `run_smt_table.py` | solves the models and checks both directions |
 | `SMT_TABLE_2026-12-16.json` | the merged solver table, per model, with solver and timing |
 | `SHA256SUMS_2026-12-16_SMT_GENERATION` | seals the five files above |
+
+---
+
+## Correction (appended 2026-12-16T07:10Z): the table's expectations were wrong for two rows
+
+`SMT_TABLE_2026-12-16.json` (v1) classified every file named `mutation_*` as a
+satisfiable control. That is wrong for four of them. Each file states its own
+expectation in its header, and two were misread:
+
+| File | Header says | v1 assumed | Correct |
+|---|---|---|---|
+| `mutation_redc_wrong_p.smt2` | "output-EQUIVALENT ... expected unsat" | sat | **unsat** |
+| `mutation_redc_wrong_p_equiv.smt2` | "Negated conjunction; expect unsat" | sat | **unsat** |
+| `mutation_redc_wrong_p_lemma1.smt2` | "Negated; unsat." | sat | unsat (fixed earlier) |
+| `mutation_redc_wrong_p_lemma2.smt2` | "Negated; unsat" | sat | unsat (fixed earlier) |
+
+The measured answers were never wrong: only the expectation, and therefore the
+family split. Corrected in `SMT_TABLE_2026-12-16_v2.json`, which supersedes v1 and
+keeps v1's bytes intact as the record of what was run.
+
+Corrected counts: **42 models, 14 controls (all 14 decided sat), 28 proofs
+(25 decided unsat), 3 undecided, 0 wrong.** The three undecided rows are all
+proofs, not controls, so no falsifiable control is undecided.
+
+Two consequences worth stating plainly, because the earlier summary got them wrong:
+
+1. "All 18 mutation controls answer sat" was false. There are 14 controls, and all
+   14 answer sat. Four files carrying `mutation_` in their name are proofs.
+2. The family split is 14/28, not 16/26. This matches an independent audit report
+   received 2026-12-16 that reached 28/14 from the same models.
+
+A filename is not evidence of a file's claim. The lesson generalises: this record
+already refused one heuristic (`PARSE-ERROR` counted as `WRONG`); this is the same
+defect class in a different place, and the fix is the same, an explicit expectation
+rather than a name rule.
