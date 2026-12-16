@@ -19,16 +19,63 @@ jobs:
           set -e
           python3 audit/verify_smt_bindings.py
 
-      # Generation provenance (2026-12-16 record). Constant derivation needs the
-      # proving-system source, which is private and not part of this checkout.
-      # When it is absent the line is printed as NOT RUN rather than as a pass:
-      # an absent comparison is not a successful comparison.
+      # Generation provenance (2026-12-16 record). Constant derivation needs
+      # `src/field/babybear/constants.rs`, which is part of the withdrawn Rust
+      # half and is not in this bundle. When it is absent the line is printed as
+      # NOT RUN rather than as a pass: an absent comparison is not a successful
+      # comparison.
       - name: Generation provenance — models regenerate from the bound generators
         run: |
-          set -e
+          set -euo pipefail
           if [ -f ../avx512-butterfly/src/field/babybear/constants.rs ]; then
             python3 audit/verify_smt_generation.py --source-root ../avx512-butterfly
           else
-            echo "NOT RUN: constant derivation needs the proving-system source (private)."
+            echo "NOT RUN: constant derivation needs src/field/babybear/constants.rs (private repository)."
             python3 audit/verify_smt_generation.py --models-only
+          fi | tee generation.log
+
+      # A reduced run must not read as a full one.
+      #
+      # Without constants.rs, `verify_smt_generation.py --models-only` reports
+      # `MODEL_REPRODUCTION: PASS — ... 0 source-derived literal check(s)` and
+      # `RESULT: PASS`. The omission is labelled inside the script, but a reader
+      # skimming a green run sees only PASS. This step states the omission where a
+      # reader actually looks, and names the CI that does perform the comparison.
+      #
+      # The script is sealed (audit/SHA256SUMS_2026-12-16_SMT_GENERATION,
+      # 52486fcd…), so this is added here rather than by editing it.
+      - name: State what this run did not check
+        run: |
+          set -euo pipefail
+
+          # Premise check: if constant derivation ran here, the banner would be
+          # false. Fail loudly rather than print a stale disclaimer.
+          if grep -q 'CONSTANT_DERIVATION: PASS' generation.log 2>/dev/null; then
+            echo "::error::premise stale — constant derivation ran in this checkout, so the 'not checked here' banner would be wrong"
+            exit 1
           fi
+
+          {
+            echo "### Not checked in this run"
+            echo
+            echo "This checkout carries the evidence bundle, including the five-file partial"
+            echo '`src/` kept from the withdrawn Rust half. That is enough for `SOURCE_BINDING`'
+            echo "above, which checks the two source files and two test files the models are"
+            echo "bound to."
+            echo
+            echo 'It is **not** enough for two of the four generation-provenance lines, which'
+            echo 'need `src/field/babybear/constants.rs` — absent from this bundle, present only'
+            echo "in the private proving-system repository:"
+            echo
+            echo '| Line | Question | Status here |'
+            echo '|---|---|---|'
+            echo '| `CONSTANT_DERIVATION` | are the constants inside the models derived from `src/field/babybear/constants.rs`? | **NOT RUN** |'
+            echo '| `MODEL_CONSTANTS` | do the sealed bytes carry those source-derived literals? | **NOT RUN** |'
+            echo
+            echo '`MODEL_REPRODUCTION` therefore reports **0 source-derived literal checks**.'
+            echo "Its PASS covers generator integrity and byte reproduction only."
+            echo
+            echo "These lines stand in the proving-system repository's own CI:"
+            echo '`Cartilage-Stairwells/avx512-butterfly`, workflow **SMT generation binding**,'
+            echo "which checks out this bundle and runs the check against the source."
+          } | tee -a "$GITHUB_STEP_SUMMARY"
