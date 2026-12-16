@@ -30,30 +30,32 @@ jobs:
         run: python3 -m unittest discover -s audit/tests -p 'test_*.py'
 
       # Generation provenance (2026-12-16 record). Constant derivation needs
-      # `src/field/babybear/constants.rs`, which is part of the withdrawn Rust
-      # half and is not in this bundle. When it is absent the line is printed as
-      # NOT RUN rather than as a pass: an absent comparison is not a successful
-      # comparison.
+      # `src/field/babybear/constants.rs`, which is part of the private proving
+      # system checkout and is not present in this evidence-only checkout.
       - name: Generation provenance — models regenerate from the bound generators
         run: |
           set -euo pipefail
           if [ -f ../avx512-butterfly/src/field/babybear/constants.rs ]; then
-            python3 audit/verify_smt_generation.py --source-root ../avx512-butterfly
+            python3 audit/verify_smt_generation.py --source-root ../avx512-butterfly | tee generation.log
           else
             echo "NOT RUN: constant derivation needs src/field/babybear/constants.rs (private repository)."
-            python3 audit/verify_smt_generation.py --models-only
-          fi | tee generation.log
+            set +e
+            python3 audit/verify_smt_generation.py --models-only | tee generation.log
+            verifier_status=${PIPESTATUS[0]}
+            set -e
+            if [ "$verifier_status" -ne 2 ]; then
+              echo "::error::reduced verifier should return 2 (INCOMPLETE), got $verifier_status"
+              exit 1
+            fi
+            grep -q '^CONSTANT_DERIVATION: NOT RUN' generation.log
+            grep -q '^MODEL_CONSTANTS: NOT RUN' generation.log
+            grep -q '^RESULT: INCOMPLETE' generation.log
+          fi
 
-      # A reduced run must not read as a full one.
-      #
-      # Without constants.rs, `verify_smt_generation.py --models-only` reports
-      # `MODEL_REPRODUCTION: PASS — ... 0 source-derived literal check(s)` and
-      # `RESULT: PASS`. The omission is labelled inside the script, but a reader
-      # skimming a green run sees only PASS. This step states the omission where a
-      # reader actually looks, and names the CI that does perform the comparison.
-      #
-      # The script is sealed (audit/SHA256SUMS_2026-12-16_SMT_GENERATION,
-      # 52486fcd…), so this is added here rather than by editing it.
+      # A reduced run is expected to be incomplete, not a full PASS. The
+      # explicit checks above ensure the omission is visible in the log while
+      # allowing the evidence-only CI job to pass its limited-scope checks.
+      # The source-backed comparison runs in the private proving-system CI.
       - name: State what this run did not check
         run: |
           set -euo pipefail
