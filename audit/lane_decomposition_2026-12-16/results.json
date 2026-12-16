@@ -1,0 +1,12 @@
+{
+  "model": "neon_mont_mul_vec.smt2",
+  "method": "sound lane decomposition (variable-disjoint conjuncts)",
+  "tactic": "(check-sat-using (then simplify bit-blast (using-params sat :random_seed 7)))",
+  "lanes": {
+    "0": "sat",
+    "1": "sat",
+    "2": "sat",
+    "3": "sat"
+  },
+  "verdict": "sat \u2014 the model is satisfiable"
+}
