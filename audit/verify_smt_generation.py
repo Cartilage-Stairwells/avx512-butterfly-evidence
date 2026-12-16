@@ -115,8 +115,8 @@ def main() -> int:
         action="store_true",
         help=(
             "skip constant derivation when the proving-system source is not present "
-            "(CI checks out this repository alone). The line is printed as NOT RUN, "
-            "never as a pass, and does not make the result INCOMPLETE."
+            "(CI checks out this repository alone). Skipped source checks are printed as "
+            "NOT RUN and make the overall result INCOMPLETE."
         ),
     )
     ap.add_argument("--quiet", action="store_true")
@@ -136,8 +136,13 @@ def main() -> int:
     constants_rel = "src/field/babybear/constants.rs"
     constants_path = os.path.join(source_root, constants_rel)
     p_src = mu_src = None
+    source_derivation_skipped = False
     if not os.path.exists(constants_path):
         if args.models_only:
+            source_derivation_skipped = True
+            incompletes.append(
+                f"{constants_rel} not found under {source_root}; source-derived checks were skipped"
+            )
             emit(
                 "CONSTANT_DERIVATION",
                 "NOT RUN",
@@ -304,6 +309,12 @@ def main() -> int:
             "PASS",
             f"{constant_checked} source-derived literal check(s) passed "
             f"(P={p_src:#010x}, MU={mu_src:#010x}, NEG_INV={neg_inv_rust:#010x})",
+        )
+    elif source_derivation_skipped:
+        emit(
+            "MODEL_CONSTANTS",
+            "NOT RUN",
+            "source constants were unavailable; no source-derived literal checks were performed",
         )
 
     # ------------------------------------------------------------------ verdict
