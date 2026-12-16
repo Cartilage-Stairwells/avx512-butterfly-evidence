@@ -145,11 +145,24 @@ The three not decided, at the limits shown:
 | Model | Expected | Tried |
 |---|---|---|
 | `neon_mont_mul_vec.smt2` | `unsat` | bitwuzla 60 s, z3 125 s |
-| `mutation_redc_wrong_p.smt2` | `sat` | z3 125 s, bitwuzla 40 s |
-| `mutation_redc_wrong_p_equiv.smt2` | `sat` | z3 120 s, bitwuzla 40 s |
+| `mutation_redc_wrong_p.smt2` | `unsat` | z3 125 s, bitwuzla 40 s |
+| `mutation_redc_wrong_p_equiv.smt2` | `unsat` | z3 120 s, bitwuzla 40 s |
 
 These are reported as not decided. They are not passes, and they are not failures of the claims
 either: nothing was refuted. Longer runs, or a different machine, may decide them.
+
+> **Corrected 2026-12-16.** The `Expected` column above read `sat` for the two `mutation_redc_*`
+> rows. That contradicted their own sealed headers and `SMT_TABLE_2026-12-16_v2.json`, which both
+> say `unsat`. The expectation had been derived from the `mutation_` filename prefix; these two
+> models are deliberately **output-equivalent**, so an uncaught mutation leaves the claim true and
+> the row answers `unsat`. The column is corrected here, and the original wording is preserved
+> rather than overwritten in `SMT_GENERATION_PROVENANCE_v2_ERRATUM.md`.
+>
+> All three rows in this table have since been **decided `unsat`** by lane decomposition on this
+> same host: see `SMT_LANE_DECOMPOSITION_2026-12-16.md` (with its erratum), 
+> `SMT_LANE_SPLIT_V2_2026-12-16.md` and `SMT_REDC_WRONG_P_DECIDED_2026-12-16.md`. The outcome
+> counts earlier in §5.1 describe the table run of 2026-12-16 and are **not** revised here, nor is
+> the `counts` block of the JSON table. Those are a curator pass.
 
 ### 5.2 Two tooling findings worth keeping
 

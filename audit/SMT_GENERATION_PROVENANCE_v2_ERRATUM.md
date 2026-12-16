@@ -58,3 +58,27 @@ should have been sat all along. A collaborating session did exactly that on 2026
 
 Any future table revision should correct §5.1 in the same pass, and derive expectations from the
 model headers rather than from filenames.
+
+## 5. Correction applied to the source document, 2026-12-16
+
+`SMT_GENERATION_PROVENANCE_v2.md` §5.1 has now been corrected in place: the `Expected` column reads
+`unsat` for `mutation_redc_wrong_p.smt2` and `mutation_redc_wrong_p_equiv.smt2`, and a correction
+block after the table records the change and points here.
+
+This does not replace the erratum. The **original wording is preserved in §1 of this file**, which
+quotes the table as it stood, so the discrepancy remains auditable rather than silently overwritten.
+The pre-correction hash is recorded as a comment in `SHA256SUMS_2026-12-16_SMT_GENERATION`:
+
+```
+pre-correction  57c2564f72ba1d551e3650e5100b4b33f92cf1e9b6216d09b6b7ec8790792a6a
+```
+
+What was **not** changed, deliberately:
+
+- The JSON `counts` block still reads 25 of 28 proofs decided and 3 undecided.
+- §5.1's outcome-count table still reads 39 of 42 decided, 0 contrary, 3 not decided.
+
+Both describe the table run of 2026-12-16. The three formerly undecided rows have since been decided
+`unsat` by lane decomposition, but moving those numbers is a curator act over another seat's record,
+and is left to a pass that can do it deliberately. `SMT_INVENTORY_RECONCILIATION_2026-12-16.md`
+records the current state so no reader has to infer it.

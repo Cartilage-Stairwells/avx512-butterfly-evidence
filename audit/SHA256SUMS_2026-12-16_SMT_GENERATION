@@ -2,7 +2,9 @@
 # Additive: nothing in SHA256SUMS_2026-11-07_SMT_PROVENANCE is altered; this covers only the
 # files this record adds. Paths are relative to the repository root.
 
-57c2564f72ba1d551e3650e5100b4b33f92cf1e9b6216d09b6b7ec8790792a6a  audit/SMT_GENERATION_PROVENANCE_v2.md
+# Corrected 2026-12-16 (D31): §5.1 Expected column sat -> unsat for the two redc rows.
+#   pre-correction hash: 57c2564f72ba1d551e3650e5100b4b33f92cf1e9b6216d09b6b7ec8790792a6a
+55f9b5c6a10a7fcdf581fc7b3eeab6d1204e4fa8da90c8cfcec3d5bd7f6aa144  audit/SMT_GENERATION_PROVENANCE_v2.md
 2a8eed6bcf9d782ec367cdc7e9c9cee84f5368cf28a7ab62815257df5639a20a  audit/SMT_GENERATION_MANIFEST.json
 52486fcdfdce7db3c0489fe02edd47cbc0a340682f05f26dc5718f613a947a95  audit/verify_smt_generation.py
 f592f099e1c9ed2f9c7e10a855cd92e9b2ea66044751de71313301a80e9524f5  audit/run_smt_table.py
