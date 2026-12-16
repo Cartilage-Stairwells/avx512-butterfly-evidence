@@ -41,8 +41,6 @@ The evidence CI runs these tests on push and pull request.
 
 ## 4. Preservation and seal
 
-The prior `SHA256SUMS_2026-12-16_SMT_GENERATION` manifest and every file it covers remain byte-for-byte unchanged on this branch. This erratum uses a separate additive manifest:
+The prior `SHA256SUMS_2026-12-16_SMT_GENERATION` manifest remains byte-for-byte unchanged as the historical record of its original verifier bytes. Its verifier entry is expected not to match the corrected script. The evidence CI therefore retains that old manifest but does not treat it as the current seal.
 
-`SHA256SUMS_2026-12-16_SMT_GENERATION_REDUCED_MODE`
-
-The new manifest covers the corrected verifier, regression test, and this erratum. It does not rewrite or claim to recreate the earlier seal.
+`SHA256SUMS_2026-12-16_SMT_GENERATION_REDUCED_MODE` is the additive re-issue for current verification. It preserves the prior manifest's other five file entries, replaces only the verifier digest, and adds the regression test and this erratum. The CI explicitly skips the historical manifest and verifies the re-issued manifest. No earlier sealed artifact or manifest is overwritten.
