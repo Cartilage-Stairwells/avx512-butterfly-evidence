@@ -84,8 +84,8 @@ jobs:
             echo '| `CONSTANT_DERIVATION` | are the constants inside the models derived from `src/field/babybear/constants.rs`? | **NOT RUN** |'
             echo '| `MODEL_CONSTANTS` | do the sealed bytes carry those source-derived literals? | **NOT RUN** |'
             echo
-            echo '`MODEL_REPRODUCTION` therefore reports **0 source-derived literal checks**.'
-            echo "Its PASS covers generator integrity and byte reproduction only."
+            echo '`MODEL_REPRODUCTION` is **INCOMPLETE**: 36 models still reproduce byte-identically, but 0 source-derived literal checks ran.'
+            echo 'The verifier result is **INCOMPLETE**, not PASS, until the source-backed comparison runs.'
             echo
             echo "These lines stand in the proving-system repository's own CI:"
             echo '`Cartilage-Stairwells/avx512-butterfly`, workflow **SMT generation binding**,'
