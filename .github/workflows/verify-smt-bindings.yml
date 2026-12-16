@@ -19,6 +19,9 @@ jobs:
           set -e
           python3 audit/verify_smt_bindings.py
 
+      - name: Regression-test generation verifier modes
+        run: python3 -m unittest discover -s audit/tests -p 'test_*.py'
+
       # Generation provenance (2026-12-16 record). Constant derivation needs
       # `src/field/babybear/constants.rs`, which is part of the withdrawn Rust
       # half and is not in this bundle. When it is absent the line is printed as
